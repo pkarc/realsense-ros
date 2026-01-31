@@ -236,9 +236,8 @@ void BaseRealSenseNode::startPublishers(const std::vector<stream_profile>& profi
                 _is_depth_enabled = true;
             std::stringstream image_raw, camera_info;
             bool rectified_image = false;
-            if (sensor.rs2::sensor::is<rs2::depth_sensor>())
+            if (profile.stream_type() == RS2_STREAM_DEPTH || profile.format() == RS2_FORMAT_Y8 || profile.format() == RS2_FORMAT_Y8I)
                 rectified_image = true;
-
             // adding "~/" to the topic name will add node namespace and node name to the topic
             // see "Private Namespace Substitution Character" section on https://design.ros2.org/articles/topic_and_service_names.html
             image_raw << "~/" << stream_name << "/image_" << ((rectified_image)?"rect_":"") << "raw";
